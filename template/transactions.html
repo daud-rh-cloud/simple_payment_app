@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  {#
+    Page: GET /transactions   (read only, no form)
+    Variables:
+      transactions - a list, newest first. Each item has:
+        created_at   - e.g. "2026-11-15 12:30"
+        from_account - sender's account number
+        to_account   - receiver's account number
+        Direction    - "SENT" or "RECEIVED" (decided in SQL)
+        ammount      - e.g. "250.00"
+  #}
+
+  <main class="card wide">
+    <h1>All transactions</h1>
+
+    {% if transactions %}
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th class="amount">Amount (kr)</th>
+        </tr>
+        {% for t in transactions %}
+          <tr>
+            <td>{{ t.created_at }}</td>
+            <td class="{{ 'sent' if t.Direction == 'SENT' else 'received' }}">{{ t.Direction }}</td>
+            <td>{{ t.from_account }}</td>
+            <td>{{ t.to_account }}</td>
+            <td class="amount">{{ t.ammount }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="empty">No transactions yet.</p>
+    {% endif %}
+
+    <p class="footer-link"><a href="/home">Back to home</a></p>
+  </main>
+</body>
+</html>
